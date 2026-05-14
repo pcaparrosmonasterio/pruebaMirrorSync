@@ -1,11 +1,13 @@
 pipelines:
-	default:
-	- steps:
-		name: SYNC GITHB 
-			image: alpine/git:latest
-			clone:
-				enabled: false
-			script:
-			- git clone --mirror https://x-token-auth:"$BITBUCKET_VARIABLE"@bitbucket.org/pablocaparrosws/pruebamirror.git 
-			- cd pruebamirror.git
-			- git push --mirror https://x-token-auth:"$GITHUB_VARIABLE"@github.com/pcaparrosmonasterio/pruebaMirrorSync.git 
+  default:
+    - step:
+        name: SYNC GITHUB
+        image: alpine/git:latest
+
+        clone:
+          enabled: false
+
+        script:
+          - git clone --mirror https://x-token-auth:$BITBUCKET_VARIABLE@bitbucket.org/pablocaparrosws/pruebamirror.git
+          - cd pruebamirror.git
+          - git push --mirror https://x-token-auth:$GITHUB_VARIABLE@github.com/pcaparrosmonasterio/pruebaMirrorSync.git
